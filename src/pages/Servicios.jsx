@@ -1,8 +1,11 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import fotoServicios from '../assets/Planbus.jpeg';
 import croquis1 from '../assets/Croquis-Autobus_0001.jpg';
 
 function Servicios() {
+  const navigate = useNavigate();
+
   const headerStyle = {
     backgroundImage: `linear-gradient(rgba(0, 35, 102, 0.8), rgba(0, 35, 102, 0.8)), url(${fotoServicios})`,
     backgroundSize: 'cover',
@@ -100,7 +103,7 @@ function Servicios() {
               className="img-croquis"
             />
             <div className="croquis-caption">
-              <span>Autobús Irizar Century · 50 pasajeros · Business Class</span>
+            
             </div>
           </div>
         </div>
@@ -109,7 +112,7 @@ function Servicios() {
       {/* Botón de acción final */}
       <section className="cta-servicios">
         <h3>¿Listo para viajar con nosotros?</h3>
-        <button className="btn-principal">Solicitar Cotización</button>
+        <button className="btn-principal" onClick={() => navigate('/cotizar')}>Solicitar Cotización</button>
       </section>
     </div>
   );
