@@ -1,5 +1,6 @@
 import React from 'react';
 import fotoServicios from '../assets/Planbus.jpeg';
+import croquis1 from '../assets/Croquis-Autobus_0001.jpg';
 
 function Servicios() {
   const headerStyle = {
@@ -82,6 +83,26 @@ function Servicios() {
               y rutas planeadas.
             </p>
           </article>
+        </div>
+      </section>
+
+      {/* Sección de Croquis de Autobuses */}
+      <section className="seccion-croquis">
+        <div className="croquis-header">
+          <h2>Croquis de Nuestras Unidades</h2>
+          <p>Conoce la distribución de asientos y los detalles técnicos de nuestra flota.</p>
+        </div>
+        <div className="galeria-croquis">
+          <div className="croquis-card">
+            <img
+              src={croquis1}
+              alt="Croquis Autobús Irizar Century - Distribución de asientos"
+              className="img-croquis"
+            />
+            <div className="croquis-caption">
+              <span>Autobús Irizar Century · 50 pasajeros · Business Class</span>
+            </div>
+          </div>
         </div>
       </section>
 
