@@ -64,8 +64,9 @@ html, body {
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    gap: 12px;
     margin-top: 15px;
+    font-size: 0.9rem;
   }
 }
 

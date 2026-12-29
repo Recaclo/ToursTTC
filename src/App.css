@@ -35,7 +35,7 @@ body {
 } /* Crece con la pantalla */
 
 .hero h1 {
-  font-size: 3rem;
+  font-size: min(3rem, 7.5vw); /* Se encoge en celulares para que el título quepa completo */
   margin-bottom: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 2px;
