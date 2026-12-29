@@ -1,59 +1,118 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { linkWhatsApp } from '../contacto';
+
+const DATOS_INICIALES = {
+  nombre: '',
+  origen: '',
+  destino: '',
+  pasajeros: '',
+  salida: '',
+  regreso: '',
+  detalles: ''
+};
+
+// Fecha de hoy en formato AAAA-MM-DD, según la hora local del cliente
+function fechaDeHoy() {
+  const hoy = new Date();
+  const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoy.getDate()).padStart(2, '0');
+  return `${hoy.getFullYear()}-${mes}-${dia}`;
+}
+
+// 2027-01-15 -> 15/01/2027
+function formatearFecha(fecha) {
+  return fecha.split('-').reverse().join('/');
+}
+
+function crearMensaje(datos) {
+  const lineas = [
+    'Hola Tours TTC, me gustaría cotizar un viaje:',
+    '',
+    `Nombre: ${datos.nombre.trim()}`,
+    `Origen: ${datos.origen.trim()}`,
+    `Destino: ${datos.destino.trim()}`,
+    `Pasajeros: ${datos.pasajeros}`,
+    `Salida: ${formatearFecha(datos.salida)}`,
+    `Regreso: ${datos.regreso ? formatearFecha(datos.regreso) : 'Solo ida'}`
+  ];
+  if (datos.detalles.trim()) {
+    lineas.push(`Detalles: ${datos.detalles.trim()}`);
+  }
+  return lineas.join('\n');
+}
 
 function Cotizacion() {
-  const [datos, setDatos] = useState({
-    origen: '',
-    destino: '',
-    pasajeros: 1,
-    salida: '',
-    regreso: '',
-    detalles: ''
-  });
+  const [datos, setDatos] = useState(DATOS_INICIALES);
+  const [enlace, setEnlace] = useState('');
+  const hoy = fechaDeHoy();
 
   const handleChange = (e) => {
     setDatos({ ...datos, [e.target.name]: e.target.value });
+    setEnlace('');
   };
-  const enviarWhatsApp = () => {
-    const mensaje = `Hola Tours TTC, me gustaría cotizar un viaje de ${datos.origen} a ${datos.destino} para ${datos.pasajeros} personas.`;
-    const url = `https://wa.me/5562094863?text=${encodeURIComponent(mensaje)}`;
+
+  // El navegador solo llama a esta función si todos los campos son válidos
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const url = linkWhatsApp(crearMensaje(datos));
+    setEnlace(url);
     window.open(url, '_blank');
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault(); // Esto evita que la página se recargue
-    alert("Gracias por tu interés. En breve nos pondremos en contacto contigo.");
-    // Aquí podrías llamar a enviarWhatsApp() también si quieres
-  };
+  // Pide al menos un carácter que no sea espacio
+  const texto = { type: 'text', required: true, pattern: '.*\\S.*', onChange: handleChange };
 
   return (
     <div className="bloque">
       <h2>Cotiza tu Viaje</h2>
       <form className="formulario-cotizacion" onSubmit={handleSubmit}>
         <div className="grid-form">
-          <input type="text" name="origen" placeholder="Lugar de Origen" onChange={handleChange} />
-          <input type="text" name="destino" placeholder="Destino Principal" onChange={handleChange} />
-          <input type="number" name="pasajeros" placeholder="Número de personas" onChange={handleChange} />
-          <div className="campo-fecha">
-            <label>Fecha de Salida:</label>
-            <input type="date" name="salida" onChange={handleChange} />
+          <div className="campo">
+            <label htmlFor="nombre">Nombre</label>
+            <input {...texto} id="nombre" name="nombre" autoComplete="name" value={datos.nombre} />
           </div>
-          <div className="campo-fecha">
-            <label>Fecha de Regreso:</label>
-            <input type="date" name="regreso" onChange={handleChange} />
+          <div className="campo">
+            <label htmlFor="pasajeros">Número de pasajeros</label>
+            <input type="number" id="pasajeros" name="pasajeros" min="1" required value={datos.pasajeros} onChange={handleChange} />
+          </div>
+          <div className="campo">
+            <label htmlFor="origen">Lugar de origen</label>
+            <input {...texto} id="origen" name="origen" value={datos.origen} />
+          </div>
+          <div className="campo">
+            <label htmlFor="destino">Destino principal</label>
+            <input {...texto} id="destino" name="destino" value={datos.destino} />
+          </div>
+          <div className="campo">
+            <label htmlFor="salida">Fecha de salida</label>
+            <input type="date" id="salida" name="salida" min={hoy} required value={datos.salida} onChange={handleChange} />
+          </div>
+          <div className="campo">
+            <label htmlFor="regreso">Fecha de regreso (vacía si es solo ida)</label>
+            <input type="date" id="regreso" name="regreso" min={datos.salida || hoy} value={datos.regreso} onChange={handleChange} />
           </div>
         </div>
-        <textarea
-          name="detalles"
-          placeholder="Cuéntanos más (itinerario, movimientos locales, paradas intermedias...)"
-          onChange={handleChange}
-        ></textarea>
-        <button type="submit" className="btn-principal">Enviar Solicitud</button>
-        <button type="button" onClick={enviarWhatsApp} className="btn-whatsapp">Enviar por WhatsApp</button>
+        <div className="campo">
+          <label htmlFor="detalles">Detalles (opcional)</label>
+          <textarea
+            id="detalles"
+            name="detalles"
+            placeholder="Itinerario, movimientos locales, paradas intermedias..."
+            value={datos.detalles}
+            onChange={handleChange}
+          ></textarea>
+        </div>
+        <button type="submit" className="btn-whatsapp">Enviar por WhatsApp</button>
+        <p className="aviso-formulario" role="status">
+          {enlace ? (
+            <>Falta un paso: presiona enviar en WhatsApp. ¿No se abrió? <a href={enlace} target="_blank" rel="noreferrer">Ábrelo aquí</a>.</>
+          ) : (
+            'Se abrirá WhatsApp con tu solicitud lista para enviar.'
+          )}
+        </p>
       </form>
-
     </div>
   );
 }
-
 
 export default Cotizacion;

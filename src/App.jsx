@@ -5,6 +5,7 @@ import Inicio from "./pages/Inicio"
 import Nosotros from "./pages/Nosotros"
 import Servicios from "./pages/Servicios"
 import Cotizacion from "./pages/Cotizacion"
+import Contacto from "./pages/Contacto"
 
 import './App.css'
 
@@ -19,6 +20,7 @@ function App() {
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path='/servicios' element={<Servicios/>}/>
           <Route path="/cotizar" element={<Cotizacion />} />
+          <Route path="/contacto" element={<Contacto />} />
           <Route path="*" element={<Inicio />} />
         </Routes>       
         

@@ -394,7 +394,6 @@ body {
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
-  margin-left: 10px; /* Separación del otro botón */
 }
 
 .btn-whatsapp:hover {
@@ -405,8 +404,58 @@ body {
 /* Ajuste para móviles */
 @media (max-width: 600px) {
   .btn-whatsapp {
-    margin-left: 0;
-    margin-top: 10px;
     width: 100%;
   }
+}
+
+/* Los botones que son enlaces se ven igual que los demás */
+a.btn-principal,
+a.btn-whatsapp {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.campo {
+  text-align: left;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--azul-marino);
+}
+
+.formulario-cotizacion input,
+.formulario-cotizacion textarea {
+  font-family: inherit;
+}
+
+.aviso-formulario {
+  margin-top: 15px;
+  color: #555;
+}
+
+/* --- ESTILOS PÁGINA DE CONTACTO --- */
+
+.telefono-contacto {
+  margin: 20px 0 30px;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.telefono-contacto a {
+  color: var(--azul-marino);
+  text-decoration: none;
+}
+
+.acciones-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.footer a {
+  color: white;
 }

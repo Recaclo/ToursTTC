@@ -102,9 +102,6 @@ function Servicios() {
               alt="Croquis Autobús Irizar Century - Distribución de asientos"
               className="img-croquis"
             />
-            <div className="croquis-caption">
-            
-            </div>
           </div>
         </div>
       </section>
