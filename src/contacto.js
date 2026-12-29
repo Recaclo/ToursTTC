@@ -1,5 +1,5 @@
 // Datos de contacto de la empresa. Si cambia el número, solo se edita aquí.
-// (El croquis de la página de Servicios también lo lleva escrito en la imagen.)
+// (Los croquis de la página de Servicios también lo llevan escrito en la imagen.)
 export const TELEFONO_VISIBLE = '56 5217 9964'
 
 // Formato internacional: 52 (México) + los 10 dígitos, sin espacios ni signos.

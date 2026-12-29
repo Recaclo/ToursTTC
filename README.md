@@ -13,4 +13,4 @@ npm run deploy   # publicar en GitHub Pages
 
 ## Cambiar el número de teléfono
 
-Se edita en `src/contacto.js`. El croquis `src/assets/Croquis-Autobus_0001.jpg` también lo lleva escrito en la imagen.
+Se edita en `src/contacto.js`. Los croquis de `src/assets/` también lo llevan escrito en la imagen.

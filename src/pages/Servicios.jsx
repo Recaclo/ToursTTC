@@ -1,7 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import fotoServicios from '../assets/Planbus.jpeg';
-import croquis1 from '../assets/Croquis-Autobus_0001.jpg';
+import croquisCentury from '../assets/Croquis-Autobus_0001.jpg';
+import croquisPbUnaPuerta from '../assets/Croquis-Irizar-PB-1-puerta.jpg';
+import croquisPbDosPuertas from '../assets/Croquis-Irizar-PB-2-puertas.jpg';
+
+// Para agregar otra unidad: importa su imagen arriba y añade una línea aquí
+const UNIDADES = [
+  { nombre: 'Irizar Century', croquis: croquisCentury },
+  { nombre: 'Irizar PB azul de una puerta', croquis: croquisPbUnaPuerta },
+  { nombre: 'Irizar PB blanco de dos puertas', croquis: croquisPbDosPuertas },
+];
 
 function Servicios() {
   const navigate = useNavigate();
@@ -96,13 +105,18 @@ function Servicios() {
           <p>Conoce la distribución de asientos y los detalles técnicos de nuestra flota.</p>
         </div>
         <div className="galeria-croquis">
-          <div className="croquis-card">
-            <img
-              src={croquis1}
-              alt="Croquis Autobús Irizar Century - Distribución de asientos"
-              className="img-croquis"
-            />
-          </div>
+          {UNIDADES.map((unidad) => (
+            <div className="croquis-card" key={unidad.nombre}>
+              <img
+                src={unidad.croquis}
+                alt={`Croquis del autobús ${unidad.nombre}: distribución de asientos y ficha técnica`}
+                className="img-croquis"
+                width="1500"
+                height="844"
+                loading="lazy"
+              />
+            </div>
+          ))}
         </div>
       </section>
 
