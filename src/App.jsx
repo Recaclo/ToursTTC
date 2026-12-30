@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
+import { actualizarDatosPagina } from './paginas'
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import AyudaWhatsApp from "./components/AyudaWhatsApp"
@@ -13,10 +15,11 @@ import Contacto from "./pages/Contacto"
 import './App.css'
 
 function App() {
-  // Al cambiar de página, empieza desde arriba
+  // Al cambiar de página, empieza desde arriba y actualiza lo que lee Google
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
+    actualizarDatosPagina(pathname)
   }, [pathname])
 
   return (
@@ -39,6 +42,8 @@ function App() {
       <Footer />
       {/* En Cotizar no hace falta: ahí ya está el formulario */}
       {pathname !== '/cotizar' && <AyudaWhatsApp key={pathname} />}
+      {/* Cuenta las visitas; se ven en el panel de Vercel */}
+      <Analytics />
       </>
   )
 }
