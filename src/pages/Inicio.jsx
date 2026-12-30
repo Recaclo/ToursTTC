@@ -7,23 +7,19 @@ import { DESTINOS, linkCotizar } from '../destinos';
 const DESTACADOS = DESTINOS.slice(0, 3);
 
 function Inicio() {
-  const heroStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 20, 60, 0.55), rgba(0, 20, 60, 0.55)), url(${fotoHero})`,
-    backgroundSize: 'cover',
-    backgroundPosition: '30% center',
-    backgroundRepeat: 'no-repeat',
-  };
-
   return (
     <div className="inicio">
-      {/* HERO con imagen local dinámica */}
-      <section className="hero" style={heroStyle}>
-        <h1>Renta de autobuses para viajes en grupo</h1>
-        <p>
-          Turismo, servicio ejecutivo, congresos y traslados especiales
-          a todo México.
-        </p>
-        <Link to="/cotizar" className="btn-principal">Cotiza tu viaje</Link>
+      {/* PORTADA */}
+      <section className="cabecera cabecera-inicio">
+        <div className="cabecera-texto">
+          <h1>Renta de autobuses para viajes en grupo</h1>
+          <p>
+            Turismo, servicio ejecutivo, congresos y traslados especiales
+            a todo México.
+          </p>
+          <Link to="/cotizar" className="btn-principal">Cotiza tu viaje</Link>
+        </div>
+        <img src={fotoHero} alt="Autobús azul de Tours TTC entre palmeras en Huatulco" width="1672" height="941" />
       </section>
 
       {/* SOBRE NOSOTROS */}

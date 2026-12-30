@@ -17,18 +17,18 @@ const UNIDADES = [
 function Servicios() {
   const navigate = useNavigate();
 
-  // El tono azul y el tamaño están en .cabecera (App.css)
-  const headerStyle = { '--foto': `url(${fotoServicios})` };
-
   return (
     <div className="servicios-page">
       {/* Cabecera de la página */}
-      <header className="cabecera" style={headerStyle}>
-        <h1>Nuestros Servicios</h1>
-        <p className="intro-header">
-          En <strong>Tours TTC</strong> ofrecemos soluciones de transporte
-          seguras, cómodas y confiables.
-        </p>
+      <header className="cabecera">
+        <div className="cabecera-texto">
+          <h1>Nuestros Servicios</h1>
+          <p>
+            En <strong>Tours TTC</strong> ofrecemos soluciones de transporte
+            seguras, cómodas y confiables.
+          </p>
+        </div>
+        <img src={fotoServicios} alt="Autobús blanco de Tours TTC en la entrada de un hotel en Vallarta" width="1400" height="1050" />
       </header>
 
       {/* Contenedor de servicios en Grid */}

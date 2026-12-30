@@ -4,15 +4,15 @@ import fotoCabecera from '../assets/cabecera-nosotros.jpg';
 import fotoTrayectoria from '../assets/nosotros.jpg';
 
 function Nosotros() {
-  // El tono azul y el tamaño están en .cabecera (App.css)
-  const headerStyle = { '--foto': `url(${fotoCabecera})` };
-
   return (
     <div className="nosotros">
       {/* HEADER DE PÁGINA */}
-      <header className="cabecera" style={headerStyle}>
-        <h1>Sobre Tours TTC</h1>
-        <p>Más de 20 años conectando destinos con seguridad.</p>
+      <header className="cabecera">
+        <div className="cabecera-texto">
+          <h1>Sobre Tours TTC</h1>
+          <p>Más de 20 años conectando destinos con seguridad.</p>
+        </div>
+        <img src={fotoCabecera} alt="Tres autobuses de Tours TTC al atardecer" width="1122" height="842" />
       </header>
 
       {/* SECCIÓN HISTORIA / IDENTIDAD */}
