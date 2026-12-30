@@ -1,20 +1,16 @@
-import React from 'react';
-import fotoNosotros from '../assets/Planbus.jpeg'; // Puedes usar la misma o una diferente
+import { Link } from 'react-router-dom';
+import { FaHandshake, FaShieldHalved, FaStar } from 'react-icons/fa6';
+import fotoCabecera from '../assets/cabecera-nosotros.jpg';
+import fotoTrayectoria from '../assets/nosotros.jpg';
 
 function Nosotros() {
-  const headerStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 35, 102, 0.8), rgba(0, 35, 102, 0.8)), url(${fotoNosotros})`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    padding: '80px 20px',
-    color: 'white',
-    textAlign: 'center'
-  };
+  // El tono azul y el tamaño están en .cabecera (App.css)
+  const headerStyle = { '--foto': `url(${fotoCabecera})` };
 
   return (
     <div className="nosotros">
       {/* HEADER DE PÁGINA */}
-      <header style={headerStyle}>
+      <header className="cabecera" style={headerStyle}>
         <h1>Sobre Tours TTC</h1>
         <p>Más de 20 años conectando destinos con seguridad.</p>
       </header>
@@ -31,6 +27,7 @@ function Nosotros() {
               excursión familiar.
             </p>
           </div>
+          <img src={fotoTrayectoria} alt="Autobús azul de Tours TTC frente a un hotel en Huatulco" width="847" height="900" loading="lazy" />
         </div>
       </section>
 
@@ -53,24 +50,29 @@ function Nosotros() {
         <h2>Nuestros Valores</h2>
         <div className="grid-valores">
           <div className="valor">
-            <span className="icono-valor">🛡️</span>
+            <span className="icono-circulo"><FaShieldHalved aria-hidden="true" /></span>
             <h4>Seguridad</h4>
             <p>Nuestra prioridad absoluta en cada kilómetro recorrido.</p>
           </div>
           <div className="valor">
-            <span className="icono-valor">🤝</span>
+            <span className="icono-circulo"><FaHandshake aria-hidden="true" /></span>
             <h4>Integridad</h4>
             <p>Transparencia y honestidad en cada trato comercial.</p>
           </div>
           <div className="valor">
-            <span className="icono-valor">✨</span>
+            <span className="icono-circulo"><FaStar aria-hidden="true" /></span>
             <h4>Calidad</h4>
             <p>Atención al detalle para una experiencia premium.</p>
           </div>
         </div>
       </section>
+
+      <section className="cta-servicios">
+        <h3>¿Planeas un viaje en grupo?</h3>
+        <Link className="btn-principal" to="/cotizar">Solicitar Cotización</Link>
+      </section>
     </div>
   );
 }
 
-export default Nosotros;
+export default Nosotros;

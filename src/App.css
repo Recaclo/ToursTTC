@@ -130,11 +130,47 @@ body {
 }
 
 
+/* --- CABECERA DE NOSOTROS Y SERVICIOS --- */
+
+.cabecera {
+  background-image: linear-gradient(rgba(0, 20, 60, 0.55), rgba(0, 20, 60, 0.55)), var(--foto);
+  background-size: cover;
+  background-position: center 60%;
+  color: white;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  min-height: 380px;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.cabecera p {
+  font-size: 1.2rem;
+}
+
+/* Íconos dorados sobre azul */
+.icono-circulo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background-color: var(--azul-marino);
+  color: var(--dorado);
+  font-size: 1.7rem;
+}
+
 /* --- ESTILOS ESPECÍFICOS DE NOSOTROS --- */
 
 .nosotros h1 {
-  font-size: 3.5rem;
-  color: var(--dorado);
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 10px;
 }
 
 .bloque-oscuro {
@@ -176,12 +212,6 @@ body {
   transition: 0.3s;
 }
 
-.icono-valor {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 15px;
-}
-
 .valor h4 {
   color: var(--azul-marino);
   font-size: 1.4rem;
@@ -189,10 +219,18 @@ body {
 }
 
 .contenedor-historia {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 50px;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  text-align: left;
+}
+
+.contenedor-historia img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 35, 102, 0.15);
 }
 
 .texto-historia p {
@@ -245,6 +283,11 @@ body {
   width: 100%;
   height: 5px;
   background-color: var(--dorado);
+}
+
+/* El ícono siempre va arriba del título */
+.tarjeta-servicio .icono-circulo {
+  display: flex;
 }
 
 .tarjeta-servicio h2 {
@@ -604,6 +647,48 @@ a.btn-whatsapp {
   gap: 15px;
 }
 
-.footer a {
+.titulo-redes {
+  margin-top: 50px;
+  color: var(--azul-marino);
+}
+
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  list-style: none;
+  margin: 16px 0;
+}
+
+.redes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--dorado);
+  border-radius: 50%;
+  background-color: var(--azul-marino);
+  color: var(--dorado);
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+}
+
+.redes a:hover {
+  background-color: var(--dorado);
+  color: var(--azul-marino);
+}
+
+.correo-contacto {
+  margin: -15px 0 30px;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.correo-contacto a {
+  color: var(--azul-marino);
+}
+
+.footer p a {
   color: white;
 }

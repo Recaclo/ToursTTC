@@ -1,6 +1,8 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import fotoServicios from '../assets/Planbus.jpeg';
+import {
+  FaBriefcase, FaCalendarCheck, FaEarthAmericas, FaMapLocationDot, FaPeopleGroup, FaUmbrellaBeach,
+} from 'react-icons/fa6';
+import fotoServicios from '../assets/cabecera-servicios.jpg';
 import croquisCentury from '../assets/Croquis-Autobus_0001.jpg';
 import croquisPbUnaPuerta from '../assets/Croquis-Irizar-PB-1-puerta.jpg';
 import croquisPbDosPuertas from '../assets/Croquis-Irizar-PB-2-puertas.jpg';
@@ -15,19 +17,13 @@ const UNIDADES = [
 function Servicios() {
   const navigate = useNavigate();
 
-  const headerStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 35, 102, 0.8), rgba(0, 35, 102, 0.8)), url(${fotoServicios})`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    padding: '80px 20px',
-    color: 'white',
-    textAlign: 'center'
-  };
+  // El tono azul y el tamaño están en .cabecera (App.css)
+  const headerStyle = { '--foto': `url(${fotoServicios})` };
 
   return (
     <div className="servicios-page">
       {/* Cabecera de la página */}
-      <header style={headerStyle}>
+      <header className="cabecera" style={headerStyle}>
         <h1>Nuestros Servicios</h1>
         <p className="intro-header">
           En <strong>Tours TTC</strong> ofrecemos soluciones de transporte
@@ -40,6 +36,7 @@ function Servicios() {
         <div className="grid-servicios">
           <article className="tarjeta-servicio">
             <div className="decoracion-dorada"></div>
+            <span className="icono-circulo"><FaBriefcase aria-hidden="true" /></span>
             <h2>Servicio Ejecutivo</h2>
             <p>
               Transporte de alta calidad para ejecutivos y empresas.
@@ -50,6 +47,7 @@ function Servicios() {
 
           <article className="tarjeta-servicio">
             <div className="decoracion-dorada"></div>
+            <span className="icono-circulo"><FaUmbrellaBeach aria-hidden="true" /></span>
             <h2>Turismo</h2>
             <p>
               Viajes turísticos locales y foráneos con unidades cómodas
@@ -60,6 +58,7 @@ function Servicios() {
 
           <article className="tarjeta-servicio">
             <div className="decoracion-dorada"></div>
+            <span className="icono-circulo"><FaPeopleGroup aria-hidden="true" /></span>
             <h2>Traslado de Grupos</h2>
             <p>
               Soluciones eficientes para el traslado de grupos escolares,
@@ -70,6 +69,7 @@ function Servicios() {
 
           <article className="tarjeta-servicio">
             <div className="decoracion-dorada"></div>
+            <span className="icono-circulo"><FaCalendarCheck aria-hidden="true" /></span>
             <h2>Congresos y Eventos</h2>
             <p>
               Coordinación logística para congresos, convenciones y eventos
@@ -79,6 +79,7 @@ function Servicios() {
 
           <article className="tarjeta-servicio">
             <div className="decoracion-dorada"></div>
+            <span className="icono-circulo"><FaMapLocationDot aria-hidden="true" /></span>
             <h2>Excursiones</h2>
             <p>
               Transporte cómodo y seguro para excursiones escolares,
@@ -88,6 +89,7 @@ function Servicios() {
 
           <article className="tarjeta-servicio">
             <div className="decoracion-dorada"></div>
+            <span className="icono-circulo"><FaEarthAmericas aria-hidden="true" /></span>
             <h2>Charter Internacional</h2>
             <p>
               Servicio especializado para grupos internacionales,
@@ -129,4 +131,4 @@ function Servicios() {
   );
 }
 
-export default Servicios;
+export default Servicios;
