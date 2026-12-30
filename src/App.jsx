@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
+import AyudaWhatsApp from "./components/AyudaWhatsApp"
 import Inicio from "./pages/Inicio"
 import Nosotros from "./pages/Nosotros"
 import Servicios from "./pages/Servicios"
@@ -36,6 +37,8 @@ function App() {
       </main>
 
       <Footer />
+      {/* En Cotizar no hace falta: ahí ya está el formulario */}
+      {pathname !== '/cotizar' && <AyudaWhatsApp key={pathname} />}
       </>
   )
 }

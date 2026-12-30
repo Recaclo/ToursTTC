@@ -14,7 +14,7 @@ function Navbar() {
         <li><Link to="/servicios">Servicios</Link></li>
         <li><Link to="/destinos">Destinos</Link></li>
         <li><Link to="/contacto">Contacto</Link></li>
-        <li><Link to="/cotizar">Cotizar</Link></li>
+        <li><Link to="/cotizar" className="nav-cotizar">Cotizar</Link></li>
       </ul>
     </nav>
   )

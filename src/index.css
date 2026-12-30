@@ -20,7 +20,7 @@ html, body {
   background-color: var(--blanco-hueso);
   color: var(--negro);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip; /* Con hidden, el menú no se queda fijo */
 }
 
 /* Navbar Global */
@@ -57,6 +57,7 @@ html, body {
 .nav-links {
   list-style: none;
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
@@ -68,7 +69,19 @@ html, body {
 }
 
 .navbar a:hover {
-  color: var(--azul-claro);
+  color: var(--dorado);
+}
+
+.navbar .nav-cotizar {
+  padding: 9px 20px;
+  border-radius: 5px;
+  background-color: var(--dorado);
+  font-weight: bold;
+}
+
+.navbar .nav-cotizar:hover {
+  background-color: #a88a4d;
+  color: white;
 }
 
 @media (max-width: 768px) {
@@ -76,6 +89,7 @@ html, body {
     flex-direction: column;
     padding: 15px;
     text-align: center;
+    top: -67px; /* Al bajar solo se quedan fijos los links, sin el logo */
   }
   .nav-links {
     display: grid;
@@ -83,6 +97,10 @@ html, body {
     gap: 8px 28px;
     margin-top: 12px;
     font-size: 0.95rem;
+    align-items: center;
+  }
+  .navbar .nav-cotizar {
+    padding: 4px 14px;
   }
 }
 

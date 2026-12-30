@@ -10,7 +10,7 @@ function Nosotros() {
       <header className="cabecera">
         <div className="cabecera-texto">
           <h1>Sobre Tours TTC</h1>
-          <p>Más de 20 años conectando destinos con seguridad.</p>
+          <p>Desde 1995 conectando destinos con seguridad.</p>
         </div>
         <img src={fotoCabecera} alt="Tres autobuses de Tours TTC al atardecer" width="1122" height="842" />
       </header>
@@ -21,7 +21,7 @@ function Nosotros() {
           <div className="texto-historia">
             <h2>Nuestra Trayectoria</h2>
             <p>
-              Tours TTC nació con la visión de ofrecer un transporte que combine la 
+              Tours TTC nació en 1995 con la visión de ofrecer un transporte que combine la 
               calidez humana con la excelencia operativa. Nos especializamos en 
               entender que cada viaje es único, ya sea un traslado ejecutivo o una 
               excursión familiar.
@@ -75,4 +75,4 @@ function Nosotros() {
   );
 }
 
-export default Nosotros;
+export default Nosotros;

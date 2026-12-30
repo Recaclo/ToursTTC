@@ -6,12 +6,22 @@ import fotoServicios from '../assets/cabecera-servicios.jpg';
 import croquisCentury from '../assets/Croquis-Autobus_0001.jpg';
 import croquisPbUnaPuerta from '../assets/Croquis-Irizar-PB-1-puerta.jpg';
 import croquisPbDosPuertas from '../assets/Croquis-Irizar-PB-2-puertas.jpg';
+import century1 from '../assets/interiores/century-1.jpg';
+import century2 from '../assets/interiores/century-2.jpg';
+import century3 from '../assets/interiores/century-3.jpg';
+import pbAzul1 from '../assets/interiores/pb-azul-1.jpg';
+import pbAzul2 from '../assets/interiores/pb-azul-2.jpg';
+import pbAzul3 from '../assets/interiores/pb-azul-3.jpg';
+import pbBlanco1 from '../assets/interiores/pb-blanco-1.jpg';
+import pbBlanco2 from '../assets/interiores/pb-blanco-2.jpg';
+import pbBlanco3 from '../assets/interiores/pb-blanco-3.jpg';
 
-// Para agregar otra unidad: importa su imagen arriba y añade una línea aquí
+// Para agregar otra unidad: importa sus imágenes arriba y añádela aquí.
+// Interior: la primera foto es horizontal (4:3) y las otras dos verticales (3:4).
 const UNIDADES = [
-  { nombre: 'Irizar Century', croquis: croquisCentury },
-  { nombre: 'Irizar PB azul de una puerta', croquis: croquisPbUnaPuerta },
-  { nombre: 'Irizar PB blanco de dos puertas', croquis: croquisPbDosPuertas },
+  { nombre: 'Irizar Century', croquis: croquisCentury, interior: [century1, century2, century3] },
+  { nombre: 'Irizar PB azul de una puerta', croquis: croquisPbUnaPuerta, interior: [pbAzul1, pbAzul2, pbAzul3] },
+  { nombre: 'Irizar PB blanco de dos puertas', croquis: croquisPbDosPuertas, interior: [pbBlanco1, pbBlanco2, pbBlanco3] },
 ];
 
 function Servicios() {
@@ -100,24 +110,40 @@ function Servicios() {
         </div>
       </section>
 
-      {/* Sección de Croquis de Autobuses */}
+      {/* Sección de Unidades */}
       <section className="seccion-croquis">
         <div className="croquis-header">
-          <h2>Croquis de Nuestras Unidades</h2>
-          <p>Conoce la distribución de asientos y los detalles técnicos de nuestra flota.</p>
+          <h2>Nuestras Unidades</h2>
+          <p>Conócelas por dentro y revisa la distribución de asientos.</p>
         </div>
         <div className="galeria-croquis">
           {UNIDADES.map((unidad) => (
-            <div className="croquis-card" key={unidad.nombre}>
-              <img
-                src={unidad.croquis}
-                alt={`Croquis del autobús ${unidad.nombre}: distribución de asientos y ficha técnica`}
-                className="img-croquis"
-                width="1500"
-                height="844"
-                loading="lazy"
-              />
-            </div>
+            <article className="unidad" key={unidad.nombre}>
+              <h3>{unidad.nombre}</h3>
+              <div className="croquis-card">
+                <img
+                  src={unidad.croquis}
+                  alt={`Croquis del autobús ${unidad.nombre}: distribución de asientos y ficha técnica`}
+                  className="img-croquis"
+                  width="1500"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <div className="destino-fotos">
+                {unidad.interior.map((foto, i) => (
+                  <img
+                    key={foto}
+                    src={foto}
+                    alt={`Interior del autobús ${unidad.nombre}, foto ${i + 1}`}
+                    className={i === 0 ? 'foto-horizontal' : 'foto-vertical'}
+                    width={i === 0 ? 1000 : 720}
+                    height={i === 0 ? 750 : 960}
+                    loading="lazy"
+                  />
+                ))}
+              </div>
+            </article>
           ))}
         </div>
       </section>
