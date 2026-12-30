@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { linkWhatsApp } from '../contacto';
+import PreguntasFrecuentes from '../components/PreguntasFrecuentes';
 
 const DATOS_INICIALES = {
   nombre: '',
@@ -7,7 +9,9 @@ const DATOS_INICIALES = {
   destino: '',
   pasajeros: '',
   salida: '',
+  horaSalida: '',
   regreso: '',
+  horaRegreso: '',
   detalles: ''
 };
 
@@ -24,6 +28,11 @@ function formatearFecha(fecha) {
   return fecha.split('-').reverse().join('/');
 }
 
+// 15/01/2027, 18:00 h (la hora es opcional)
+function formatearMomento(fecha, hora) {
+  return hora ? `${formatearFecha(fecha)}, ${hora} h` : formatearFecha(fecha);
+}
+
 function crearMensaje(datos) {
   const lineas = [
     'Hola Tours TTC, me gustaría cotizar un viaje:',
@@ -32,17 +41,19 @@ function crearMensaje(datos) {
     `Origen: ${datos.origen.trim()}`,
     `Destino: ${datos.destino.trim()}`,
     `Pasajeros: ${datos.pasajeros}`,
-    `Salida: ${formatearFecha(datos.salida)}`,
-    `Regreso: ${datos.regreso ? formatearFecha(datos.regreso) : 'Solo ida'}`
+    `Salida: ${formatearMomento(datos.salida, datos.horaSalida)}`,
+    `Regreso: ${datos.regreso ? formatearMomento(datos.regreso, datos.horaRegreso) : 'Solo ida'}`
   ];
   if (datos.detalles.trim()) {
-    lineas.push(`Detalles: ${datos.detalles.trim()}`);
+    lineas.push(`Movimientos y detalles: ${datos.detalles.trim()}`);
   }
   return lineas.join('\n');
 }
 
 function Cotizacion() {
-  const [datos, setDatos] = useState(DATOS_INICIALES);
+  // Si llega desde Destinos, el destino ya viene escrito
+  const [parametros] = useSearchParams();
+  const [datos, setDatos] = useState({ ...DATOS_INICIALES, destino: parametros.get('destino') || '' });
   const [enlace, setEnlace] = useState('');
   const hoy = fechaDeHoy();
 
@@ -63,6 +74,7 @@ function Cotizacion() {
   const texto = { type: 'text', required: true, pattern: '.*\\S.*', onChange: handleChange };
 
   return (
+    <>
     <div className="bloque">
       <h2>Cotiza tu Viaje</h2>
       <form className="formulario-cotizacion" onSubmit={handleSubmit}>
@@ -88,16 +100,24 @@ function Cotizacion() {
             <input type="date" id="salida" name="salida" min={hoy} required value={datos.salida} onChange={handleChange} />
           </div>
           <div className="campo">
+            <label htmlFor="horaSalida">Hora de salida (opcional)</label>
+            <input type="time" id="horaSalida" name="horaSalida" value={datos.horaSalida} onChange={handleChange} />
+          </div>
+          <div className="campo">
             <label htmlFor="regreso">Fecha de regreso (vacía si es solo ida)</label>
             <input type="date" id="regreso" name="regreso" min={datos.salida || hoy} value={datos.regreso} onChange={handleChange} />
           </div>
+          <div className="campo">
+            <label htmlFor="horaRegreso">Hora de regreso (opcional)</label>
+            <input type="time" id="horaRegreso" name="horaRegreso" value={datos.horaRegreso} onChange={handleChange} />
+          </div>
         </div>
         <div className="campo">
-          <label htmlFor="detalles">Detalles (opcional)</label>
+          <label htmlFor="detalles">Movimientos durante el viaje y otros detalles (opcional)</label>
           <textarea
             id="detalles"
             name="detalles"
-            placeholder="Itinerario, movimientos locales, paradas intermedias..."
+            placeholder="Itinerario, playas o lugares a visitar, paradas intermedias, hospedaje..."
             value={datos.detalles}
             onChange={handleChange}
           ></textarea>
@@ -112,6 +132,8 @@ function Cotizacion() {
         </p>
       </form>
     </div>
+    <PreguntasFrecuentes />
+    </>
   );
 }
 

@@ -1,12 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import fotoHero from '../assets/Planbus.jpeg';
+import fotoHero from '../assets/portada.jpg';
+import { DESTINOS, linkCotizar } from '../destinos';
+
+// Los primeros tres de la lista
+const DESTACADOS = DESTINOS.slice(0, 3);
 
 function Inicio() {
   const heroStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 35, 102, 0.7), rgba(0, 35, 102, 0.7)), url(${fotoHero})`,
+    backgroundImage: `linear-gradient(rgba(0, 20, 60, 0.55), rgba(0, 20, 60, 0.55)), url(${fotoHero})`,
     backgroundSize: 'cover',
-    backgroundPosition: 'center',
+    backgroundPosition: '30% center',
     backgroundRepeat: 'no-repeat',
   };
 
@@ -14,10 +18,10 @@ function Inicio() {
     <div className="inicio">
       {/* HERO con imagen local dinámica */}
       <section className="hero" style={heroStyle}>
-        <h1 className="titulo-gigante">Transportadora</h1>
+        <h1>Renta de autobuses para viajes en grupo</h1>
         <p>
-          Renta de autobuses para servicio ejecutivo, turismo,
-          congresos y traslados especiales.
+          Turismo, servicio ejecutivo, congresos y traslados especiales
+          a todo México.
         </p>
         <Link to="/cotizar" className="btn-principal">Cotiza tu viaje</Link>
       </section>
@@ -30,6 +34,22 @@ function Inicio() {
           transporte de pasajeros, comprometida con la seguridad,
           puntualidad y comodidad en cada viaje.
         </p>
+      </section>
+
+      {/* DESTINOS */}
+      <section className="bloque">
+        <h2>Viaja con Nosotros</h2>
+        <div className="destinos-destacados">
+          {DESTACADOS.map(({ nombre, estado, fotos: [foto] }) => (
+            <Link className="tarjeta-destino" to={linkCotizar(nombre)} key={nombre}>
+              <img src={foto.src} alt={foto.alt} width={foto.ancho} height={foto.alto} loading="lazy" />
+              <strong>{nombre}</strong>
+              <span>{estado}</span>
+              <span className="tarjeta-destino-accion">Cotizar este viaje</span>
+            </Link>
+          ))}
+        </div>
+        <Link to="/destinos" className="btn-principal">Ver todos los destinos</Link>
       </section>
 
       {/* SERVICIOS */}
@@ -59,4 +79,4 @@ function Inicio() {
   );
 }
 
-export default Inicio;
+export default Inicio;

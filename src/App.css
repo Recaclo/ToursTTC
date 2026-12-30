@@ -30,15 +30,12 @@ body {
   justify-content: center;
   align-items: center;
 }
-.titulo-gigante { 
-  font-size : 10vw; 
-} /* Crece con la pantalla */
-
 .hero h1 {
-  font-size: min(3rem, 7.5vw); /* Se encoge en celulares para que el título quepa completo */
+  font-size: clamp(2rem, 6vw, 3.4rem); /* Se encoge en celulares */
+  line-height: 1.2;
+  max-width: 800px;
   margin-bottom: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
   color: var(--blanco-hueso);
 }
 
@@ -433,6 +430,157 @@ a.btn-whatsapp {
 
 .aviso-formulario {
   margin-top: 15px;
+  color: #555;
+}
+
+/* --- DESTINOS --- */
+
+.titulo-pagina {
+  color: var(--azul-marino);
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.destino {
+  margin: 60px 0;
+}
+
+.destino-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.destino-encabezado h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.destino-encabezado p {
+  color: #555;
+}
+
+.destino-encabezado .btn-principal {
+  padding: 12px 28px;
+  font-size: 1rem;
+}
+
+/* El ancho de cada foto es proporcional a su forma, así todas quedan de la misma altura */
+.destino-fotos {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.destino-fotos img {
+  min-width: 0;
+  height: auto;
+  border-radius: 10px;
+}
+
+.foto-horizontal {
+  flex: 1.3333 1 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.foto-vertical {
+  flex: 0.75 1 0;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.destinos-destacados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 25px;
+  margin: 20px 0 40px;
+}
+
+.tarjeta-destino {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  color: #555;
+  text-align: left;
+  text-decoration: none;
+  padding-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta-destino:hover {
+  transform: translateY(-6px);
+}
+
+.tarjeta-destino img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.tarjeta-destino strong,
+.tarjeta-destino span {
+  padding: 0 20px;
+}
+
+.tarjeta-destino strong {
+  color: var(--azul-marino);
+  font-size: 1.4rem;
+}
+
+.tarjeta-destino .tarjeta-destino-accion {
+  margin-top: 10px;
+  color: var(--azul-marino);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* En celular: la foto principal ocupa todo el ancho y las demás van abajo */
+@media (max-width: 600px) {
+  .destino-fotos {
+    flex-wrap: wrap;
+  }
+  .foto-horizontal {
+    flex-basis: 100%;
+  }
+  .foto-vertical {
+    flex: 1 0 40%;
+  }
+}
+
+/* --- PREGUNTAS FRECUENTES --- */
+
+.preguntas {
+  max-width: 840px;
+  padding-top: 0;
+}
+
+.preguntas details {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.preguntas summary {
+  padding: 18px 20px;
+  color: var(--azul-marino);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preguntas details p {
+  padding: 0 20px 18px;
   color: #555;
 }
 

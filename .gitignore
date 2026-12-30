@@ -24,3 +24,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Fotos originales (pesadas). La página usa las versiones ligeras de src/assets/destinos/
+src/assets/Acapulco/
+src/assets/CristoRoto/
+src/assets/Huatulco/
+src/assets/Juarez/
+src/assets/OaxacaCentro/
+src/assets/SanJuandelosLagos/
+src/assets/Vallarta/
